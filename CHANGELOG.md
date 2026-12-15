@@ -1,3 +1,12 @@
+## [0.6.1](https://github.com/mkutlak/kargo-argocd-observer/compare/v0.6.0...v0.6.1) (2026-12-15)
+
+### Bug Fixes
+
+* **chart:** appVersion 0.6.1 ([fbd8499](https://github.com/mkutlak/kargo-argocd-observer/commit/fbd849938ab5637ebedbe41c052e54549be9341f))
+* **deps:** bump distroless/static-debian13 from aafe993 to 8ce6dd8 ([c516ec4](https://github.com/mkutlak/kargo-argocd-observer/commit/c516ec47207a0439172a91161e100245b0a88bd4))
+* **deps:** bump Go to 1.27.5 ([dffc13a](https://github.com/mkutlak/kargo-argocd-observer/commit/dffc13a769bdeadf78c903c4670071e7cf297d69))
+* **deps:** bump golang.org/x/net to 0.64.0 and the kubernetes group to 0.37.3 ([8a27f02](https://github.com/mkutlak/kargo-argocd-observer/commit/8a27f028101c77bad6590cad2babe62c83456cd4))
+
 ## [0.6.0](https://github.com/mkutlak/kargo-argocd-observer/compare/v0.5.4...v0.6.0) (2026-11-18)
 
 ### Features
