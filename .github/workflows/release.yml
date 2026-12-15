@@ -69,6 +69,9 @@ jobs:
       # semantic-release and its plugins come from the committed lockfile in
       # tools/release: exact versions and integrity hashes for the whole
       # dependency tree, no install scripts, no token while installing.
+      # package.json overrides @semantic-release/npm (not in .releaserc.yml)
+      # with an alias: only that plugin needs the npm CLI, whose bundled
+      # tar/glob/minimatch cannot be patched separately.
       - name: Install semantic-release
         working-directory: tools/release
         run: npm ci --ignore-scripts --no-audit --no-fund

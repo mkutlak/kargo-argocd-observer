@@ -23,6 +23,13 @@ semantic-release and its plugins are installed with `npm ci --ignore-scripts` fr
 and integrity hash. To change a version, edit `tools/release/package.json` and run
 `npm install --package-lock-only --ignore-scripts` in that directory; commit both files.
 
+`package.json` replaces `@semantic-release/npm` through `overrides` with an alias to
+`@semantic-release/error`. semantic-release depends on that plugin, but `.releaserc.yml`
+does not use it, and it is the only package that needs the npm CLI. The CLI ships its
+own copies of `tar`, `glob` and `minimatch`, which cannot be updated separately, and
+brings about 170 packages into the tree. Remove the override before adding the npm
+plugin to `.releaserc.yml`.
+
 semantic-release creates the tag and GitHub release before the image is built. If
 `build-image` fails, use "Re-run failed jobs" on that run: a fresh dispatch finds nothing
 left to release and skips the build.
