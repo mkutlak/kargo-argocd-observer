@@ -45,9 +45,11 @@ updates:
         patterns:
           - "k8s.io/*"
           - "sigs.k8s.io/*"
-  # The release toolchain (.github/release/package-lock.json).
+  # The release toolchain (tools/release/package-lock.json). It lives outside
+  # .github because Dependabot cannot open npm pull requests for manifests
+  # under .github: the request is rejected with a 400.
   - package-ecosystem: npm
-    directory: /.github/release
+    directory: /tools/release
     schedule:
       interval: cron
       cronjob: "0 5 1,15 * *"
