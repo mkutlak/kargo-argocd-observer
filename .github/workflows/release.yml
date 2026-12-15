@@ -10,6 +10,7 @@ on:
       - "charts/**"
       - ".claude/**"
       - ".github/**"
+      - "tools/release/**"
 
 permissions: {}
 
@@ -66,10 +67,10 @@ jobs:
           node-version: 24
 
       # semantic-release and its plugins come from the committed lockfile in
-      # .github/release: exact versions and integrity hashes for the whole
+      # tools/release: exact versions and integrity hashes for the whole
       # dependency tree, no install scripts, no token while installing.
       - name: Install semantic-release
-        working-directory: .github/release
+        working-directory: tools/release
         run: npm ci --ignore-scripts --no-audit --no-fund
 
       - name: Semantic Release
@@ -81,7 +82,7 @@ jobs:
             git for-each-ref --count=1 --sort=-v:refname --format='%(refname:short)' 'refs/tags/v*'
           }
           before="$(latest)"
-          .github/release/node_modules/.bin/semantic-release
+          tools/release/node_modules/.bin/semantic-release
           after="$(latest)"
           if [ "$after" != "$before" ]; then
             {
